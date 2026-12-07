@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudos para Ciências</title>
+<meta name="claude:search" content="Plano de estudos semanal para o concurso de professor de Ciências do Ensino Fundamental II de Santa Luzia, com contagem regressiva até a prova. A pessoa marca os assuntos estudados semana a semana, acompanha o progresso ponderado pelo peso de cada disciplina e simula a nota da prova objetiva. Visual de caderno de estudos com faixa verde, grade de semanas e lista de tarefas, parecido com um planner ou cronograma de concurso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday, estudo focado e encorajador
+   IDEA um planner de concurso: grade de semanas que vai se enchendo como células coradas
+   PICTURE contagem regressiva grande e a grade das 11 semanas preenchida pelo que foi estudado
+   COLOUR faixa verde-folha, tinta escura, amarelo marca-texto como destaque, coral para alerta
+   TYPE Lexend nos títulos e números + Inter no texto
+   LAYOUT laptop: faixa com contagem à esquerda e semanas/progresso à direita; celular: contagem, semanas, progresso empilhados */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1511);--ink:light-dark(#13201a,#e5eee8);--soft:light-dark(#5a6b62,#9fb3a8);--line:light-dark(#dde6e0,#22332b);--panel:light-dark(#f2f7f3,#122019);--band:light-dark(#0f5c3a,#0a3a25);--bandink:#f3fbf6;--hi:#ffc845;--coral:#e4553b;--c-cie:light-dark(#1d8a55,#4cc48a);--c-did:light-dark(#2d6fb0,#6fa9e6);--c-por:light-dark(#a8487a,#e083b3);--c-inf:light-dark(#7a5bc0,#a990e8);--c-cg:light-dark(#b86a12,#e9a14a);--c-adm:light-dark(#5a6b62,#9fb3a8)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:Lexend,Inter,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:26px;line-height:1.1;margin:0 0 14px}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:var(--bandink)}
+.top .sub{color:#cfe7da;margin:0 0 22px}
+.hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);align-items:stretch}
+.count .num{font-size:clamp(72px,11vw,128px);line-height:.9;font-weight:700;color:var(--hi)}
+.count p{margin:8px 0 14px;font-size:17px}
+.count label{display:block;font-size:14px;color:#cfe7da;margin-bottom:4px}
+select,input[type=number]{font:16px Inter,sans-serif;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.top select{border-color:#ffffff55;background:#ffffff14;color:var(--bandink)}
+.top select option{color:#13201a;background:#fff}
+.warn{font-size:14px;color:#ffd9cf;margin-top:10px}
+.weeks{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;height:170px}
+.wk{position:relative;border:0;border-radius:10px;background:#ffffff1c;color:var(--bandink);cursor:pointer;overflow:hidden;padding:0;font:inherit}
+.wk .fill{position:absolute;left:0;right:0;bottom:0;background:var(--hi);transition:height .5s ease}
+.wk span{position:relative;display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:8px 4px;font-size:13px;line-height:1.2;text-align:center}
+.wk b{font-family:Lexend,sans-serif;font-size:15px}
+.wk.full span{color:#13201a}
+.wk.now{outline:3px solid #fff;outline-offset:2px}
+.wk.sel{box-shadow:inset 0 0 0 3px var(--hi)}
+.wk:focus-visible{outline:3px solid var(--hi)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#cfe7da;margin:8px 0 18px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:11em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.track{height:12px;border-radius:6px;background:#ffffff22;overflow:hidden}
+.track i{display:block;height:100%;background:var(--hi);border-radius:6px;transition:width .5s ease}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.total{display:flex;align-items:baseline;gap:10px;margin-top:14px}
+.total .num{font-size:36px;color:var(--hi)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.wkhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.nav{display:flex;gap:8px}
+button.btn{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.btn:hover{border-color:var(--c-cie)}
+button.btn:focus-visible{outline:3px solid var(--c-cie)}
+.wkmeta{color:var(--soft);margin:0 0 14px}
+ul.tasks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tasks li{border-bottom:1px solid var(--line)}
+.tasks label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:12px 2px;cursor:pointer;align-items:start}
+.tasks input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--c-cie)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--soft);margin-bottom:2px}
+.tag::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.tasks .done .txt{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--soft)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.sim{display:grid;gap:14px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 4.5em;gap:10px;align-items:center}
+.srow label{font-size:15px}
+.srow small{display:block;color:var(--soft);font-size:13px}
+input[type=range]{width:100%;height:44px;accent-color:var(--c-cie);margin:0}
+.srow output{font:600 18px Lexend,sans-serif;text-align:right;white-space:nowrap}
+.meter{position:relative;height:16px;border-radius:8px;background:var(--line);margin:22px 0 6px}
+.meter i{display:block;height:100%;border-radius:8px;background:var(--c-cie);transition:width .3s}
+.meter b{position:absolute;left:50%;top:-6px;bottom:-6px;width:2px;background:var(--ink)}
+.meter span{position:absolute;left:50%;top:-24px;transform:translateX(-50%);font-size:13px;color:var(--soft);white-space:nowrap}
+.res{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.res .num{font-size:44px}
+.ok{color:var(--c-cie);font-weight:600}
+.bad{color:var(--coral);font-weight:600}
+.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:0 32px}
+.dt{display:grid;grid-template-columns:6.2em minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.dt time{font:600 15px Lexend,sans-serif;white-space:nowrap}
+.dt small{color:var(--soft);font-size:13px;white-space:nowrap}
+.dt.past{opacity:.5}
+.dt.key time{background:var(--hi);color:#13201a;border-radius:4px;padding:0 4px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.tips li{border-left:3px solid var(--c-cie);padding:2px 0 2px 14px}
+.tips b{display:block;font-family:Lexend,sans-serif;font-weight:600}
+.foot{color:var(--soft);font-size:14px}
+@media(max-width:860px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}.weeks{height:140px}}
+@media(max-width:600px){.weeks{grid-template-columns:repeat(6,minmax(0,1fr));height:auto}.wk{height:76px}.bar{grid-template-columns:8.5em minmax(0,1fr) 3em}}
+@media(prefers-reduced-motion:reduce){.wk .fill,.track i,.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top band">
+<div class="wrap">
+<h1>Estudos para Professora de Ciências</h1>
+<p class="sub">Concurso de Santa Luzia/PB, Edital 01/2026 · 1 vaga · Fundamental II, Ciências</p>
+<div class="hero">
+<div class="count">
+<div class="num" id="dias">0</div>
+<p id="diasTxt">dias até a prova</p>
+<label for="dataProva">Data da prova</label>
+<select id="dataProva">
+<option value="2027-02-21">21/02/2027, à tarde (cronograma)</option>
+<option value="2027-02-14">14/02/2027 (item 8.1 do edital)</option>
+</select>
+<p class="warn">O edital traz as duas datas. Confira nos comunicados em educapb.com.br.</p>
+</div>
+<div>
+<div class="weeks" id="weeks"></div>
+<div class="legend"><span>Cada coluna é uma semana; o amarelo sobe conforme você marca as tarefas.</span><span>Contorno branco: semana atual.</span></div>
+<div class="bars" id="bars"></div>
+<div class="total"><span class="num" id="geral">0%</span><span>do conteúdo, pesado pelos pontos de cada disciplina</span></div>
+</div>
+</div>
+</div>
+</header>
+
+<main>
+<section class="band">
+<div class="wrap grid2">
+<div>
+<div class="wkhead">
+<h2 id="wkTitle">Semana</h2>
+<div class="nav"><button class="btn" id="prev" aria-label="Semana anterior">‹ Anterior</button><button class="btn" id="next" aria-label="Próxima semana">Próxima ›</button></div>
+</div>
+<p class="wkmeta" id="wkMeta"></p>
+<ul class="tasks" id="tasks"></ul>
+<p class="foot">Ritmo sugerido: cerca de 2h por dia útil para teoria e o sábado para questões e revisão do que foi marcado.</p>
+</div>
+<aside class="panel">
+<h2>Simulador da nota</h2>
+<p class="foot" style="margin-top:-6px">Arraste com quantos acertos você espera em cada disciplina. Aprovação: 50 pontos ou mais e nenhuma disciplina zerada.</p>
+<div class="sim" id="sim"></div>
+<div class="meter"><i id="meterFill"></i><b></b><span>corte: 50</span></div>
+<div class="res"><span class="num" id="nota">0</span><span>de 100 pontos</span></div>
+<p id="status" style="margin:4px 0 0"></p>
+</aside>
+</div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+<div class="wrap">
+<h2>Datas do concurso</h2>
+<div class="dates" id="dates"></div>
+<p class="foot">Cronograma provisório do edital; a banca pode alterar as datas.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Como estudar cada parte</h2>
+<ul class="tips">
+<li><b>Específicos valem 60 pontos</b>20 questões com peso 3. Cada acerto aqui vale 1,5 vez um de Português e 3 vezes um de Informática.</li>
+<li><b>Didática também é específico</b>O anexo lista Didática e a legislação educacional para todos os cargos do magistério; estude junto com Ciências.</li>
+<li><b>Não zere nenhuma</b>Zerar Informática ou Conhecimentos Gerais elimina, mesmo com nota alta no resto. Garanta o básico de cada uma.</li>
+<li><b>Lei Orgânica de Santa Luzia</b>Cai em Conhecimentos Gerais e é pouco estudada pelos concorrentes. Leia o texto inteiro uma vez.</li>
+<li><b>Títulos contam no desempate</b>Só as 5 primeiras são chamadas. Separe já diploma, histórico e certidões de experiência (até 4 pontos).</li>
+<li><b>Questões da banca</b>Resolver provas anteriores do Instituto Educa mostra o estilo das perguntas; deixe as últimas semanas para isso.</li>
+</ul>
+</div>
+</section>
+</main>
+
+<script>
+{
+const KEY='estudo-ciencias-santaluzia-v1';
+let st={done:{},prova:'2027-02-21',sim:{por:7,inf:6,cg:6,esp:13}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign(st,s);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+
+const D={cie:['Ciências','--c-cie'],did:['Didática e legislação','--c-did'],por:['Português','--c-por'],inf:['Informática','--c-inf'],cg:['Conhecimentos gerais','--c-cg'],adm:['Concurso','--c-adm']};
+const W=[
+{t:'Célula e começo',i:[['a1','adm','Fazer a inscrição em educapb.com.br (abre 08/12) e, com CadÚnico, pedir isenção até 14/12'],['c1','cie','Teoria celular: principais eventos históricos e evolução celular'],['c2','cie','Organização e funcionamento da célula: membrana, citoplasma, organelas, núcleo'],['d1','did','LDB (Lei 9.394/96): princípios, fins, níveis e modalidades de ensino'],['p1','por','Interpretação de texto: compreensão geral, inferências e argumentação']]},
+{t:'Tecidos e nutrição',i:[['c3','cie','Diferenciação entre células, tecidos e sistemas; estudo dos tecidos'],['c4','cie','Exigências nutritivas básicas e minerais'],['d2','did','ECA (Lei 8.069/90) e Constituição, arts. 205 a 214'],['i1','inf','Hardware: CPU, RAM, ROM, cache, HD, SSD, periféricos'],['i2','inf','Software e sistemas operacionais: Windows, Linux, macOS']]},
+{t:'Corpo humano I',i:[['c5','cie','Sistema digestório'],['c6','cie','Sistemas circulatório e respiratório'],['d3','did','Piaget e Vygotsky: desenvolvimento cognitivo e aprendizagem'],['p2','por','Coesão, referenciação e conectores; relações entre orações']]},
+{t:'Corpo humano II',i:[['c7','cie','Sistemas excretor e nervoso'],['c8','cie','Sistema endócrino: glândulas, anatomia e fisiologia'],['d4','did','Avaliação diagnóstica, formativa, somativa, mediadora; critérios e instrumentos'],['g1','cg','Lei Orgânica do Município de Santa Luzia: leitura completa']]},
+{t:'Reprodução e saúde',i:[['a2','adm','Conferir se a inscrição foi paga e confirmada (prazo final 10/01)'],['c9','cie','Sistemas reprodutor e locomotor'],['c10','cie','Sexualidade, contracepção, ISTs e prevenção da AIDS; sexo na adolescência'],['c11','cie','Funções vitais e promoção da saúde individual e coletiva'],['d5','did','Metodologias ativas: problemas, projetos, sala invertida, ensino híbrido, gamificação'],['i3','inf','Word, Excel (PROCV, SOMASE, SE, tabela dinâmica) e PowerPoint']]},
+{t:'Seres vivos',i:[['c12','cie','Origem, evolução e classificação dos seres vivos'],['c13','cie','Biodiversidade no planeta'],['d6','did','Educação inclusiva, adaptação curricular e Resolução CNE 4/2009 (AEE)'],['p3','por','Sintaxe da oração e do período; concordância e regência']]},
+{t:'Ecologia e ambiente',i:[['c14','cie','Ecossistemas, populações e comunidades; produtor, consumidor, decompositor'],['c15','cie','Impactos ambientais, ciclos naturais, consumo e sustentabilidade'],['d7','did','Leis 10.639/03, 11.645/08 e 9.795/99 (educação ambiental)'],['g2','cg','ODS e Agenda 2030; Código Florestal, Lei da Mata Atlântica, Crimes Ambientais'],['g3','cg','Mudanças climáticas, desertificação e degradação dos solos']]},
+{t:'Química',i:[['c16','cie','Matéria e propriedades; da alquimia à química atual'],['c17','cie','Elementos, substâncias e misturas; reações, funções e leis químicas'],['c18','cie','Transformações químicas no cotidiano e bioquímica'],['d8','did','Neurociência e educação, design thinking, tecnologias, EaD e IA'],['i4','inf','Redes, TCP/IP, protocolos, firewall, VPN, segurança digital e LGPD']]},
+{t:'Física e energia',i:[['c19','cie','Movimento, força, inércia, massa e peso; máquinas simples e trabalho'],['c20','cie','Óptica; energia e suas transformações: luz, calor, som, eletromagnetismo'],['c21','cie','Fontes alternativas de energia e qualidade de vida'],['d9','did','PNE, Lei 11.274/06, Educação do Campo, Estatuto da Juventude, Lei 15.211/25'],['p4','por','Crase, pontuação, colocação pronominal e Literatura Brasileira']]},
+{t:'Terra e Universo',i:[['c22','cie','Origem e evolução do Universo e da Terra; Sistema Solar; Terra, Sol e Lua'],['c23','cie','Astronomia, instrumentos e viagens espaciais'],['c24','cie','Solo, fósseis e litosfera; água e ciclo; ar e saúde'],['c25','cie','BNCC de Ciências (anos iniciais e finais) e IDEB do município'],['g4','cg','Paraíba e Brasil: história, escritores e poetas, economia, juros, inflação, Banco Central']]},
+{t:'Revisão e simulados',i:[['a3','adm','Consultar o local de prova e separar documento original com foto e caneta'],['r1','cie','Revisar os assuntos de Ciências marcados com mais dificuldade'],['r2','did','Revisar legislação educacional (LDB, ECA, CF)'],['r3','adm','Fazer 2 simulados completos de 50 questões em 4 horas'],['a4','adm','Separar diploma, histórico e certidões para os títulos (entrega 01 e 02/04)']]}
+];
+const START=new Date(2026,11,7);
+const DAY=864e5;
+const fmt=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
+const wkStart=i=>new Date(START.getFullYear(),START.getMonth(),START.getDate()+7*i);
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());};
+const nowWk=Math.max(0,Math.min(W.length-1,Math.floor((today()-START)/DAY/7)));
+let sel=nowWk;
+const $=id=>document.getElementById(id);
+
+function parseD(s){const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);}
+function countdown(){
+  const p=parseD(st.prova);const n=Math.round((p-today())/DAY);
+  $('dias').textContent=Math.max(0,n);
+  $('diasTxt').textContent=n>1?'dias até a prova, domingo '+fmt(p)+', à tarde':n===1?'dia até a prova':n===0?'a prova é hoje':'a prova já passou';
+  $('dataProva').value=st.prova;
+}
+function weekPct(w){const t=w.i.length;return t?w.i.filter(x=>st.done[x[0]]).length/t:0;}
+function renderWeeks(){
+  $('weeks').innerHTML=W.map((w,i)=>{const p=weekPct(w);return `<button class="wk${i===nowWk?' now':''}${i===sel?' sel':''}${p>=.55?' full':''}" data-i="${i}" aria-label="Semana ${i+1}, ${Math.round(p*100)}% feito"><div class="fill" style="height:${p*100}%"></div><span><b>S${i+1}</b>${fmt(wkStart(i))}</span></button>`;}).join('');
+}
+function renderBars(){
+  const all=W.flatMap(w=>w.i);
+  const pct=f=>{const xs=all.filter(f);return xs.length?xs.filter(x=>st.done[x[0]]).length/xs.length:0;};
+  const rows=[['Específicos (60 pts)',60,x=>x[1]==='cie'||x[1]==='did'],['Português (20 pts)',20,x=>x[1]==='por'],['Informática (10 pts)',10,x=>x[1]==='inf'],['Conhecimentos gerais (10 pts)',10,x=>x[1]==='cg']];
+  let g=0;
+  $('bars').innerHTML=rows.map(([n,w,f])=>{const p=pct(f);g+=p*w;return `<div class="bar"><span>${n}</span><div class="track"><i style="width:${p*100}%"></i></div><em>${Math.round(p*100)}%</em></div>`;}).join('');
+  $('geral').textContent=Math.round(g)+'%';
+}
+function renderTasks(){
+  const w=W[sel];const s=wkStart(sel);const e=new Date(s.getFullYear(),s.getMonth(),s.getDate()+6);
+  $('wkTitle').textContent='Semana '+(sel+1)+': '+w.t;
+  const d=w.i.filter(x=>st.done[x[0]]).length;
+  $('wkMeta').textContent=fmt(s)+' a '+fmt(e)+(sel===nowWk?' · semana atual':'')+' · '+d+' de '+w.i.length+' feitas';
+  $('tasks').innerHTML=w.i.map(([id,k,t])=>`<li class="${st.done[id]?'done':''}"><label><input type="checkbox" id="t-${id}" data-id="${id}"${st.done[id]?' checked':''}><span><span class="tag" style="--c:var(${D[k][1]})">${D[k][0]}</span><br><span class="txt">${t}</span></span></label></li>`).join('');
+  $('prev').disabled=sel===0;$('next').disabled=sel===W.length-1;
+}
+function all(){countdown();renderWeeks();renderBars();renderTasks();}
+
+const S=[['por','Português','10 questões × 2 pontos',10,2],['inf','Informática','10 questões × 1 ponto',10,1],['cg','Conhecimentos gerais','10 questões × 1 ponto',10,1],['esp','Conhecimentos específicos','20 questões × 3 pontos',20,3]];
+$('sim').innerHTML=S.map(([k,n,h,m])=>`<div class="srow"><label for="s-${k}">${n}<small>${h}</small></label><output id="o-${k}"></output><input type="range" id="s-${k}" min="0" max="${m}" step="1" value="${st.sim[k]}" data-k="${k}" style="grid-column:1/-1"></div>`).join('');
+function calc(){
+  let tot=0;const zero=[];
+  S.forEach(([k,n,,m,p])=>{const v=+st.sim[k];tot+=v*p;$('o-'+k).textContent=v+'/'+m;if(v===0)zero.push(n);});
+  $('nota').textContent=tot;$('meterFill').style.width=tot+'%';
+  const st2=$('status');
+  if(zero.length){st2.className='bad';st2.textContent='Eliminada: zerou '+zero.join(' e ')+'.';}
+  else if(tot>=50){st2.className='ok';st2.textContent='Aprovada na objetiva, '+(tot-50)+' pontos acima do corte.';}
+  else{st2.className='bad';st2.textContent='Faltam '+(50-tot)+' pontos para o corte. Cada acerto em específicos vale 3.';}
+}
+$('sim').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;st.sim[k]=+e.target.value;save();calc();});
+
+const DT=[['2026-12-08','Abertura das inscrições'],['2026-12-14','Último dia para pedir isenção'],['2026-12-28','Resultado preliminar da isenção'],['2027-01-05','Resultado oficial da isenção'],['2027-01-10','Fim das inscrições, 23h59'],['2027-01-12','Inscrições homologadas'],['PROVA','Prova objetiva, nível superior, tarde'],['2027-02-24','Gabarito preliminar'],['2027-03-15','Gabarito definitivo e resultado preliminar'],['2027-03-29','Resultado final da objetiva'],['2027-04-01','Entrega de títulos (01 e 02/04)'],['2027-04-20','Resultado preliminar dos títulos'],['2027-04-27','Resultado oficial dos títulos'],['2027-05-04','Resultado final do concurso']];
+function renderDates(){
+  const t=today();
+  $('dates').innerHTML=DT.map(([s,n])=>{const key=s==='PROVA';const d=parseD(key?st.prova:s);const df=Math.round((d-t)/DAY);const y=String(d.getFullYear()).slice(2);
+    const lab=df<0?'passou':df===0?'hoje':'em '+df+(df===1?' dia':' dias');
+    return `<div class="dt${df<0?' past':''}${key?' key':''}"><time>${fmt(d)}/${y}</time><span>${n}</span><small>${lab}</small></div>`;}).join('');
+}
+
+$('weeks').addEventListener('click',e=>{const b=e.target.closest('.wk');if(!b)return;sel=+b.dataset.i;renderWeeks();renderTasks();});
+$('tasks').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)st.done[id]=true;else delete st.done[id];save();renderWeeks();renderBars();renderTasks();const c=$('t-'+id);if(c)c.focus();});
+$('prev').addEventListener('click',()=>{if(sel>0){sel--;renderWeeks();renderTasks();}});
+$('next').addEventListener('click',()=>{if(sel<W.length-1){sel++;renderWeeks();renderTasks();}});
+$('dataProva').addEventListener('change',e=>{st.prova=e.target.value;save();countdown();renderDates();});
+
+all();calc();renderDates();
+}
+</script>
+</body>
+</html>
